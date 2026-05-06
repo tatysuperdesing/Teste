@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro Zumba Gospel | Prof. Raimundo Bacelar</title>
+  <meta name="description" content="Cadastro de alunas e confirmação de presença para eventos da Zumba Gospel com o Prof. Raimundo Bacelar." />
+  <style>
+    :root {
+      --bg: #07140f;
+      --bg-soft: #0b1f17;
+      --card: rgba(9, 28, 20, 0.92);
+      --card-2: rgba(12, 37, 27, 0.88);
+      --line: rgba(141, 255, 179, 0.18);
+      --text: #eefcf3;
+      --muted: #b8d8c2;
+      --accent: #6ef09c;
+      --accent-2: #25c46b;
+      --success: #2ecc71;
+      --danger: #ff6b6b;
+      --warning: #ffcc66;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.32);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top, rgba(37, 196, 107, 0.20), transparent 28%),
+        radial-gradient(circle at right, rgba(110, 240, 156, 0.12), transparent 22%),
+        linear-gradient(180deg, #07140f 0%, #0a1d16 48%, #05100c 100%);
+      min-height: 100vh;
+    }
+
+    .page { width: min(1120px, calc(100% - 24px)); margin: 0 auto; padding: 18px 0 36px; }
+    .hero { display: grid; gap: 14px; margin-bottom: 18px; }
+    .brand, .hero-card, .card { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .brand {
+      display: grid;
+      gap: 18px;
+      padding: 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(13, 41, 30, 0.94), rgba(7, 21, 16, 0.88));
+      box-shadow: var(--shadow);
+    }
+    .brand-mark {
+      width: 66px; height: 66px; border-radius: 50%; overflow: hidden; display: block;
+      background: linear-gradient(135deg, rgba(110,240,156,0.28), rgba(37,196,107,0.15));
+    }
+    .brand-mark img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+    .brand-copy .eyebrow {
+      margin: 0 0 8px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.78rem;
+    }
+    .brand-copy h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.05; }
+    .brand-copy p { margin: 12px 0 0; color: var(--muted); line-height: 1.55; max-width: 65ch; }
+    .hero-card {
+      padding: 16px 18px; border-radius: 22px; border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(37,196,107,0.16), rgba(12,36,28,0.88)); box-shadow: var(--shadow);
+    }
+    .hero-tag { display: inline-block; margin-bottom: 8px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; }
+    .hero-card strong { display: block; font-size: 1.05rem; margin-bottom: 8px; }
+    .hero-card p, .section-head p, .actions-note, .helper { margin: 6px 0 0; color: var(--muted); line-height: 1.5; }
+    .card {
+      padding: 18px; border-radius: var(--radius); border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(10, 31, 23, 0.92), rgba(6, 18, 14, 0.92)); box-shadow: var(--shadow);
+    }
+    .section-head { margin-bottom: 16px; }
+    .section-head h2, .materials-head h2 { margin: 0; font-size: 1.25rem; }
+    .grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .full-width { grid-column: 1 / -1; }
+    label { font-weight: 700; font-size: 0.95rem; }
+    label span { color: var(--warning); }
+    input, textarea, button, select { font: inherit; }
+    input[type="text"], input[type="search"], input[type="date"], input[type="tel"], input[type="email"], textarea, select {
+      width: 100%; border: 1px solid rgba(141,255,179,0.18); background: rgba(255,255,255,0.04); color: var(--text);
+      border-radius: 16px; padding: 14px 15px; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    textarea { resize: vertical; min-height: 110px; }
+    select { appearance: none; -webkit-appearance: none; -moz-appearance: none; }
+    input::placeholder, textarea::placeholder { color: rgba(184, 216, 194, 0.7); }
+    input:focus, textarea:focus, input:focus-visible, select:focus {
+      border-color: rgba(141,255,179,0.82); box-shadow: 0 0 0 4px rgba(37,196,107,0.18);
+    }
+    .feedback { margin-top: 16px; padding: 0; min-height: 0; border-radius: 18px; font-weight: 600; line-height: 1.5; display: none; }
+    .feedback.show { display: block; padding: 14px 16px; }
+    .feedback.error { background: rgba(255,107,107,0.14); border: 1px solid rgba(255,107,107,0.3); color: #ffd6d6; }
+    .feedback.success { background: rgba(46,204,113,0.14); border: 1px solid rgba(46,204,113,0.28); color: #d5ffe4; }
+    .feedback.info { background: rgba(141,255,179,0.12); border: 1px solid rgba(141,255,179,0.24); color: #d7ffdf; }
+    .actions { margin-top: 18px; display: grid; gap: 12px; }
+    .primary-btn, .ghost-btn {
+      border: 0; border-radius: 18px; cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+    .primary-btn {
+      padding: 16px 18px; font-weight: 800; color: white; background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      box-shadow: 0 16px 30px rgba(37,196,107,0.35);
+    }
+    .ghost-btn {
+      padding: 13px 15px; font-weight: 700; color: var(--text); background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(141,255,179,0.16);
+    }
+    .primary-btn:hover, .ghost-btn:hover { transform: translateY(-1px); }
+    .primary-btn:active, .ghost-btn:active { transform: translateY(0); }
+    .primary-btn:focus-visible, .ghost-btn:focus-visible { outline: 3px solid rgba(141,255,179,0.32); outline-offset: 3px; }
+    .lookup-actions { display: grid; gap: 10px; grid-template-columns: 1fr; margin-top: 6px; }
+    .mode-box {
+      display: none; margin-top: 16px; padding: 16px; border-radius: 22px; border: 1px solid rgba(141,255,179,0.14);
+      background: rgba(255,255,255,0.02);
+    }
+    .mode-box.show { display: block; }
+    .summary {
+      display: grid; gap: 6px; padding: 14px; border-radius: 18px; background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(141,255,179,0.12); margin-bottom: 14px;
+    }
+    .summary strong { font-size: 1.05rem; }
+    .summary span { color: var(--muted); }
+    .small-note { color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+    .hidden { display: none !important; }
+    @media (min-width: 700px) {
+      .hero { grid-template-columns: 1.65fr 0.8fr; align-items: stretch; }
+      .brand { grid-template-columns: auto 1fr; align-items: center; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .actions { grid-template-columns: 1fr auto; align-items: center; }
+      .actions-note { text-align: right; }
+      .lookup-actions { grid-template-columns: 1fr auto; }
+    }
+    @media (min-width: 980px) { .page { padding-top: 28px; } .card { padding: 24px; } }
+    @media (max-width: 420px) { .page { width: min(100% - 16px, 1120px); } .hero, .card { border-radius: 20px; } .brand { padding: 16px; } .brand-mark { width: 56px; height: 56px; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="brand">
+        <div class="brand-mark">
+          <img src="logo-jr.jpg" alt="Logo do projeto" />
+        </div>
+        <div class="brand-copy">
+          <p class="eyebrow">ZUMBA GOSPEL</p>
+          <h1>Prof. Raimundo Bacelar</h1>
+          <p>Cadastro rápido de alunas e confirmação de presença para eventos em Camaçari, com registro automático no Google Sheets.</p>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <span class="hero-tag">Fluxo do sistema</span>
+        <strong>1. Digite o CPF</strong>
+        <p>Se não existir cadastro, aparecem os campos de registro.</p>
+        <p>Se já existir, a tela abre a confirmação de presença.</p>
+      </aside>
+    </section>
+
+    <section class="card">
+      <header class="section-head">
+        <h2>Consulta e cadastro</h2>
+        <p>Leve, prático e sem burocracia.</p>
+      </header>
+
+      <form id="mainForm" novalidate>
+        <div class="grid">
+          <div class="field full-width">
+            <label for="cpfBusca">CPF <span>*</span></label>
+            <input type="text" id="cpfBusca" name="cpfBusca" placeholder="Digite apenas os números ou com pontos" inputmode="numeric" autocomplete="off" required />
+            <div class="lookup-actions">
+              <button type="button" class="primary-btn" id="buscarCpfBtn">Consultar CPF</button>
+              <button type="button" class="ghost-btn" id="limparBtn">Limpar</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="cadastroBox" class="mode-box" aria-live="polite">
+          <div class="summary">
+            <strong>Novo cadastro</strong>
+            <span>Preencha os dados abaixo para salvar na planilha <b>cadastro</b>.</span>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <label for="cpf">CPF <span>*</span></label>
+              <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" inputmode="numeric" autocomplete="off" required />
+            </div>
+            <div class="field">
+              <label for="nome">Nome completo <span>*</span></label>
+              <input type="text" id="nome" name="nome" placeholder="Nome da aluna" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="nascimento">Data de nascimento <span>*</span></label>
+              <input type="date" id="nascimento" name="nascimento" required />
+            </div>
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="email@exemplo.com" autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="whatsapp">WhatsApp <span>*</span></label>
+              <input type="tel" id="whatsapp" name="whatsapp" placeholder="(71) 99999-9999" autocomplete="tel" required />
+            </div>
+            <div class="field">
+              <label for="bairro">Bairro onde faz aula <span>*</span></label>
+              <input type="text" id="bairro" name="bairro" placeholder="Ex.: Centro, Gleba C, Phoc..." required />
+            </div>
+            <div class="field full-width">
+              <label for="observacoes">Informação extra</label>
+              <textarea id="observacoes" name="observacoes" placeholder="Algo importante, como restrição, referência ou observação opcional."></textarea>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="primary-btn" id="salvarCadastroBtn">Salvar cadastro</button>
+            <p class="actions-note">Os dados entram na planilha <b>cadastro</b> e o Telegram recebe aviso com nome e bairro.</p>
+          </div>
+        </div>
+
+        <div id="presencaBox" class="mode-box" aria-live="polite">
+          <div class="summary" id="summaryPessoa"></div>
+
+          <div class="grid">
+            <div class="field full-width">
+              <label for="evento">Evento / aula <span>*</span></label>
+              <input type="text" id="evento" name="evento" placeholder="Ex.: Aulão das mães - Parque das Palmeiras" />
+              <p class="small-note">Digite o nome do evento ou da aula que está sendo confirmado.</p>
+            </div>
+            <div class="field full-width">
+              <label>
+                <input type="checkbox" id="confirmado" />
+                Confirmo minha presença
+              </label>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="primary-btn" id="confirmarBtn">Confirmar presença</button>
+            <p class="actions-note">A confirmação vai para a planilha <b>eventos</b> e também para o Telegram.</p>
+          </div>
+        </div>
+
+        <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('mainForm');
+    const buscarCpfBtn = document.getElementById('buscarCpfBtn');
+    const limparBtn = document.getElementById('limparBtn');
+    const feedbackEl = document.getElementById('feedback');
+    const cadastroBox = document.getElementById('cadastroBox');
+    const presencaBox = document.getElementById('presencaBox');
+    const summaryPessoa = document.getElementById('summaryPessoa');
+    const cpfBusca = document.getElementById('cpfBusca');
+    const cpf = document.getElementById('cpf');
+    const nome = document.getElementById('nome');
+    const nascimento = document.getElementById('nascimento');
+    const email = document.getElementById('email');
+    const whatsapp = document.getElementById('whatsapp');
+    const bairro = document.getElementById('bairro');
+    const observacoes = document.getElementById('observacoes');
+    const evento = document.getElementById('evento');
+    const confirmado = document.getElementById('confirmado');
+
+    let currentMode = 'lookup';
+    let currentPerson = null;
+
+    function cleanCpf(value) {
+      return String(value || '').replace(/\D/g, '').slice(0, 11);
+    }
+
+    function formatCpf(value) {
+      const digits = cleanCpf(value);
+      if (digits.length !== 11) return value;
+      return digits.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+    }
+
+    function setFeedback(type, message) {
+      feedbackEl.className = `feedback show ${type}`;
+      feedbackEl.textContent = message;
+    }
+
+    function clearFeedback() {
+      feedbackEl.className = 'feedback';
+      feedbackEl.textContent = '';
+    }
+
+    function showCadastro(cpfValue) {
+      currentMode = 'register';
+      cadastroBox.classList.add('show');
+      presencaBox.classList.remove('show');
+      cpf.value = formatCpf(cpfValue || cpfBusca.value);
+      if (!nome.value) nome.focus();
+      setFeedback('info', 'Nenhum cadastro encontrado. Preencha os dados para salvar.');
+    }
+
+    function showPresenca(person) {
+      currentMode = 'confirm';
+      currentPerson = person;
+      cadastroBox.classList.remove('show');
+      presencaBox.classList.add('show');
+      summaryPessoa.innerHTML = `
+        <strong>${person.nome}</strong>
+        <span>CPF: ${person.cpf} • Bairro: ${person.bairro}</span>
+      `;
+      if (!evento.value) evento.focus();
+      setFeedback('success', `Cadastro encontrado para ${person.nome}. Você já pode confirmar a presença.`);
+    }
+
+    function resetForm() {
+      currentMode = 'lookup';
+      currentPerson = null;
+      form.reset();
+      cadastroBox.classList.remove('show');
+      presencaBox.classList.remove('show');
+      clearFeedback();
+      cpfBusca.focus();
+    }
+
+    async function runLookup() {
+      const cpfValue = cleanCpf(cpfBusca.value || cpf.value);
+      if (cpfValue.length !== 11) {
+        setFeedback('error', 'Digite um CPF válido com 11 números.');
+        cpfBusca.focus();
+        return;
+      }
+
+      clearFeedback();
+      setFeedback('info', 'Consultando cadastro...');
+
+      try {
+        const result = await lookupCpf(cpfValue);
+        if (!result || result.success === false) throw new Error(result?.message || 'Falha na consulta.');
+
+        if (result.found) {
+          showPresenca(result.person);
+        } else {
+          showCadastro(cpfValue);
+        }
+      } catch (error) {
+        setFeedback('error', error.message || 'Não foi possível consultar o CPF.');
+      }
+    }
+
+    async function submitCadastro() {
+      const payload = {
+        action: 'register',
+        cpf: cleanCpf(cpf.value),
+        nome: nome.value,
+        nascimento: nascimento.value,
+        email: email.value,
+        whatsapp: whatsapp.value,
+        bairro: bairro.value,
+        observacoes: observacoes.value,
+      };
+
+      if (payload.cpf.length !== 11) throw new Error('CPF inválido.');
+      if (!payload.nome.trim()) throw new Error('Informe o nome.');
+      if (!payload.nascimento) throw new Error('Informe a data de nascimento.');
+      if (!payload.whatsapp.trim()) throw new Error('Informe o WhatsApp.');
+      if (!payload.bairro.trim()) throw new Error('Informe o bairro.');
+
+      const result = await registerPerson(payload);
+      if (!result || result.success === false) throw new Error(result?.message || 'Falha ao salvar cadastro.');
+      setFeedback('success', result.message || 'Cadastro salvo com sucesso.');
+      resetForm();
+    }
+
+    async function submitConfirmacao() {
+      const cpfValue = cleanCpf(cpfBusca.value || cpf.value || (currentPerson && currentPerson.cpf));
+      const payload = {
+        action: 'confirm',
+        cpf: cpfValue,
+        evento: evento.value,
+        confirmado: confirmado.checked,
+      };
+
+      if (payload.cpf.length !== 11) throw new Error('CPF inválido.');
+      if (!payload.evento.trim()) throw new Error('Informe o evento.');
+      if (!payload.confirmado) throw new Error('Marque a confirmação de presença.');
+
+      const result = await confirmAttendance(payload);
+      if (!result || result.success === false) throw new Error(result?.message || 'Falha ao confirmar presença.');
+      setFeedback('success', result.message || 'Presença confirmada com sucesso.');
+      resetForm();
+    }
+
+    function lookupCpf(cpfValue) {
+      return new Promise((resolve, reject) => {
+        if (!window.google || !google.script || !google.script.run) {
+          reject(new Error('Este arquivo precisa ser aberto dentro de um Web App do Google Apps Script.'));
+          return;
+        }
+
+        google.script.run
+          .withSuccessHandler(resolve)
+          .withFailureHandler((err) => reject(new Error(err && err.message ? err.message : 'Erro na consulta.')))
+          .lookupCpf(cpfValue);
+      });
+    }
+
+    function registerPerson(payload) {
+      return new Promise((resolve, reject) => {
+        google.script.run
+          .withSuccessHandler(resolve)
+          .withFailureHandler((err) => reject(new Error(err && err.message ? err.message : 'Erro ao salvar cadastro.')))
+          .registerPerson(payload);
+      });
+    }
+
+    function confirmAttendance(payload) {
+      return new Promise((resolve, reject) => {
+        google.script.run
+          .withSuccessHandler(resolve)
+          .withFailureHandler((err) => reject(new Error(err && err.message ? err.message : 'Erro ao confirmar presença.')))
+          .confirmAttendance(payload);
+      });
+    }
+
+    buscarCpfBtn.addEventListener('click', runLookup);
+    cpfBusca.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        runLookup();
+      }
+    });
+
+    limparBtn.addEventListener('click', resetForm);
+
+    cpfBusca.addEventListener('input', () => {
+      cpfBusca.value = formatCpf(cleanCpf(cpfBusca.value));
+    });
+
+    cpf.addEventListener('input', () => {
+      cpf.value = formatCpf(cleanCpf(cpf.value));
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearFeedback();
+
+      try {
+        if (currentMode === 'register') {
+          await submitCadastro();
+        } else if (currentMode === 'confirm') {
+          await submitConfirmacao();
+        } else {
+          await runLookup();
+        }
+      } catch (error) {
+        setFeedback('error', error.message || 'Não foi possível concluir a ação.');
+      }
+    });
+
+    cpfBusca.focus();
+  </script>
+</body>
+</html>
